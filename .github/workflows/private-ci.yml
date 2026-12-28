@@ -79,7 +79,10 @@ jobs:
             if bash -c "$cmd" >"$RUNNER_TEMP/out.log" 2>&1; then
               echo "✓ $cmd"
             else
-              code=$?; echo "::error::✗ $cmd (exit $code). Output hidden: rerun it locally."; exit "$code"
+              code=$?
+              node "$GITHUB_WORKSPACE/scripts/filter-ssim-diagnostics.mjs" < "$RUNNER_TEMP/out.log" || true
+              echo "::error::✗ $cmd (exit $code). Output hidden: rerun it locally."
+              exit "$code"
             fi
           done < <(printf '%b\n' "$RUN")
   report:

@@ -22,5 +22,81 @@
       "npm run check",
       "./smoke/run.sh"
     ]
+  },
+  {
+    "repo": "winplaybox-YT/style-divine-painted",
+    "core": "349626eef56ac9e7111b86f14617e34e1f1a6bc0",
+    "apt": [
+      "ffmpeg"
+    ],
+    "run": [
+      "npm ci",
+      "npm run core",
+      "npm run check",
+      "./smoke/run.sh"
+    ]
+  },
+  {
+    "repo": "winplaybox-YT/style-rail-doc",
+    "core": "349626eef56ac9e7111b86f14617e34e1f1a6bc0",
+    "apt": [
+      "ffmpeg"
+    ],
+    "run": [
+      "npm ci",
+      "npm run core",
+      "npm run check",
+      "./smoke/run.sh"
+    ]
+  },
+  {
+    "repo": "winplaybox-YT/style-vhs-tapes",
+    "core": "349626eef56ac9e7111b86f14617e34e1f1a6bc0",
+    "apt": [
+      "ffmpeg"
+    ],
+    "run": [
+      "npm ci",
+      "npm run core",
+      "npm run check",
+      "./smoke/run.sh"
+    ]
+  },
+  {
+    "repo": "winplaybox-YT/style-storybook",
+    "core": "349626eef56ac9e7111b86f14617e34e1f1a6bc0",
+    "apt": [],
+    "run": [
+      "npm ci",
+      "npm run core",
+      "npm run check",
+      "./smoke/run.sh"
+    ]
+  },
+  {
+    "repo": "winplaybox-YT/style-kinetic-explainer",
+    "core": "349626eef56ac9e7111b86f14617e34e1f1a6bc0",
+    "apt": [
+      "ffmpeg"
+    ],
+    "run": [
+      "npm ci",
+      "npm run core",
+      "npm run check",
+      "./smoke/run.sh"
+    ]
+  },
+  {
+    "repo": "winplaybox-YT/style-stickman-survival",
+    "core": "349626eef56ac9e7111b86f14617e34e1f1a6bc0",
+    "apt": [
+      "ffmpeg"
+    ],
+    "run": [
+      "npm ci",
+      "npm run core",
+      "npm run check",
+      "./smoke/run.sh"
+    ]
   }
 ]

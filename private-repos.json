@@ -77,7 +77,8 @@
     "repo": "winplaybox-YT/style-kinetic-explainer",
     "core": "349626eef56ac9e7111b86f14617e34e1f1a6bc0",
     "apt": [
-      "ffmpeg"
+      "ffmpeg",
+      "fonts-liberation2"
     ],
     "run": [
       "npm ci",

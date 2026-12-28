@@ -51,6 +51,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: winplaybox-YT/video-actions
+          ref: ${{ github.sha }}
+          token: ${{ secrets.WINPLAYBOX_PRIVATE_TOKEN }}
+          path: workflow-scripts
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: ${{ matrix.repo }}
           ref: ${{ matrix.sha }}
           token: ${{ secrets.WINPLAYBOX_PRIVATE_TOKEN }}
@@ -79,7 +86,10 @@ jobs:
             if bash -c "$cmd" >"$RUNNER_TEMP/out.log" 2>&1; then
               echo "✓ $cmd"
             else
-              code=$?; echo "::error::✗ $cmd (exit $code). Output hidden: rerun it locally."; exit "$code"
+              code=$?
+              node "$GITHUB_WORKSPACE/workflow-scripts/scripts/filter-ssim-diagnostics.mjs" < "$RUNNER_TEMP/out.log" || true
+              echo "::error::✗ $cmd (exit $code). Output hidden: rerun it locally."
+              exit "$code"
             fi
           done < <(printf '%b\n' "$RUN")
   report:

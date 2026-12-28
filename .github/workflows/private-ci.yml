@@ -51,6 +51,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: winplaybox-YT/video-actions
+          ref: ${{ github.sha }}
+          token: ${{ secrets.WINPLAYBOX_PRIVATE_TOKEN }}
+          path: workflow-scripts
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: ${{ matrix.repo }}
           ref: ${{ matrix.sha }}
           token: ${{ secrets.WINPLAYBOX_PRIVATE_TOKEN }}
@@ -80,7 +87,7 @@ jobs:
               echo "✓ $cmd"
             else
               code=$?
-              node "$GITHUB_WORKSPACE/scripts/filter-ssim-diagnostics.mjs" < "$RUNNER_TEMP/out.log" || true
+              node "$GITHUB_WORKSPACE/workflow-scripts/scripts/filter-ssim-diagnostics.mjs" < "$RUNNER_TEMP/out.log" || true
               echo "::error::✗ $cmd (exit $code). Output hidden: rerun it locally."
               exit "$code"
             fi

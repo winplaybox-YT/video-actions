@@ -42,7 +42,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions: {}
     strategy:
       fail-fast: false
@@ -71,8 +71,17 @@ jobs:
           token: ${{ secrets.WINPLAYBOX_PRIVATE_TOKEN }}
           path: work/video-core
           persist-credentials: false
+      - if: matrix.pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ matrix.pnpm }}
       - uses: actions/setup-node@v4
-        with: { node-version: "20" }
+        with:
+          node-version: ${{ matrix.node || '20' }}
+      - if: matrix.python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
       - if: join(matrix.apt, ' ') != ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ${{ join(matrix.apt, ' ') }} >/dev/null
       - name: Run checks

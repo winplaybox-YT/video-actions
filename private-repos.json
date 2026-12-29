@@ -99,5 +99,16 @@
       "npm run check",
       "./smoke/run.sh"
     ]
+  },
+  {
+    "repo": "winplaybox-YT/Creator-Intelligence",
+    "python": "3.12",
+    "node": "22",
+    "pnpm": "9.15.0",
+    "run": [
+      "bash scripts/ci.sh api",
+      "bash scripts/ci.sh web",
+      "bash scripts/ci.sh images"
+    ]
   }
 ]

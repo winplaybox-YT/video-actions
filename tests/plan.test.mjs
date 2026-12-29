@@ -10,6 +10,21 @@ test("only unchecked commits are planned, once each", () => {
   assert.deepEqual(todo[1].run, ["y"]);
 });
 
+test("preserves optional runtime versions in planned matrix entries", () => {
+  const repo = {
+    repo: "W/creator",
+    python: "3.12",
+    node: "22",
+    pnpm: "9.15.0",
+    run: ["bash scripts/ci.sh api"],
+  };
+  assert.deepEqual(pending([repo], { "W/creator": ["sha"] }, {})[0], {
+    ...repo,
+    name: "creator",
+    sha: "sha",
+  });
+});
+
 test("caps the batch", () => {
   assert.equal(pending(repos, { "W/a": ["1", "2", "3"] }, {}, 2).length, 2);
 });
